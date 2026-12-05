@@ -1,0 +1,26 @@
+nstep            = 10000000                          # Number of steps to run
+dt               = 0.001                             # Time-step (ps)
+
+nstout           = 1000                              # Writing output frequency (steps)
+nstdcd           = 1000                               # Writing coordinates trajectory frequency (steps)
+
+coulomb          = PME                               # Electrostatic cut-off method
+ewald_Tol        = 0.0001                            # Ewald error tolerance
+vdw              = Switch                            # vdW cut-off method
+r_on             = 1.0                               # Switch-on distance (nm)
+r_off            = 1.2                               # Switch-off distance (nm)
+
+temp             = 338.15                            # Temperature (K)
+fric_coeff       = 5                                 # Friction coefficient for Langevin dynamics
+
+drude_temp       = 1.0                               # Drude Temperature (K)
+drude_fric_coeff = 20                                # Drude Friction coefficient for Langevin dynamics
+drude_hardwall   = 0.02                              # Drude Hardwall
+
+pcouple          = yes                               # Turn on/off pressure coupling
+p_ref            = 17 , 17, 17          # Pressure (Pref or Pxx, Pyy, Pzz; bar)
+p_type           = anisotropic                         # MonteCarloBarostat type
+p_freq           = 0                               # Pressure coupling frequency (steps)
+p_scale          = Z
+
+cons             = HBonds                            # Constraints method
