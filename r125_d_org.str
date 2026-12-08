@@ -10,6 +10,14 @@ read rtf card append
 *
 44
 
+MASS    -1 CD31A    12.01100 C  ! aliphatic sp3 C, 1 H 
+MASS    -1 FDA1    18.99800 F   ! aliphatic flourine
+MASS    -1 HDA1A     1.00800 H  ! aliphatic H, (-CH), general 
+MASS    -1 CD30A    12.01100 C  ! aliphatic sp3 C, 0 H
+MASS    -1 FDA3    18.99800 F   ! aliphatic fluorine
+MASS    -1 DRUD      0.00000 H  ! drude particle
+
+
 AUTO ANGL DIHE DRUD
 
 ! Converts cgenff atomtype to drude atom types.
@@ -48,25 +56,45 @@ read param card append
 ! Similar approach like cgenff is applied, but it is not checked for its robustness.
 
 BONDS
+CD31A    FDA1  320.00    1.385 ! DFET
+CD31A   HDA1A  309.00    1.111 ! IBUT, isobutane, alkanes, 4/98 
 CD31A   CD30A  222.500   1.500   
+CD30A    FDA3  473.00    1.360 ! TFET
 
 ANGLES
-FDA1   CD31A   CD30A   43.000  108.540   
-HDA1A   CD31A   CD30A  34.500 111.569   
-CD31A   CD30A   FDA3   43.000  109.666   
-
+FDA1    CD31A   CD30A   43.000   108.540   
+HDA1A   CD31A   CD30A   34.500   111.569   
+CD31A   CD30A   FDA3    43.000   109.666   
+FDA1    CD31A   FDA1    99.00    105.00 ! DFET 
+FDA1    CD31A   HDA1A   45.00    104.00 ! DFET
+FDA3    CD30A   FDA3    125.00   106.50 ! TFET
 
 DIHEDRALS
-FDA1   CD31A   CD30A   FDA3   0.438  1  -61.527   
-FDA1   CD31A   CD30A   FDA3   0.587  2  179.588   
-FDA1   CD31A   CD30A   FDA3   0.382  3  59.025   
-FDA1   CD31A   CD30A   FDA3   0.127  6  -179.596   
+FDA1    CD31A   CD30A   FDA3   0.438  1  -61.527   
+FDA1    CD31A   CD30A   FDA3   0.587  2  179.588   
+FDA1    CD31A   CD30A   FDA3   0.382  3  59.025   
+FDA1    CD31A   CD30A   FDA3   0.127  6  -179.596   
 HDA1A   CD31A   CD30A   FDA3   0.050  2  60.000   
 HDA1A   CD31A   CD30A   FDA3   0.120  3  -60.000  
 HDA1A   CD31A   CD30A   FDA3   0.270  1  180.000   
 
 IMPROPERS
 
+NONBONDED nbxmod  5 atom vatom cdiel vdistance switch vswitch - 
+cutnb 16.0 ctofnb 12.0 ctonnb 10.0 eps 1.0 e14fac 1.0 wmin 1.5 
+
+CD31A    0.0   -0.0143     1.9722  0.0 -0.01 1.9 ! IBUT, isobutane,  dHvap/MV, VA, 10/07
+FDA1     0.0   -0.1918     1.4552 ! FETH, DFET
+HDA1A    0.0   -0.0200     1.3400 ! TFET
+CD30A    0.0    -0.0199     1.9350  0.0 -0.01 1.9 ! NEOP, neopentane, by analogy from CD31A, needs work
+FDA3     0.0   -0.0834     1.6763 ! TFET
+DRUD     0.0   -0.0000    0.0100 ! Generic Drudes
+
+NBFIX 
+!see toppar_drude_nbfix_nbthole_2023a.str for all NBFIX parameters
+
+THOLE TCUT 5.0 MAXNBTHOLE 5000 
+!see toppar_drude_nbfix_nbthole_2023a.str for all NBTHOLE parameters
 
 END
-RETURN
+
