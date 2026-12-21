@@ -1,36 +1,23 @@
-## For Working on FFparam on GUI mode
+## Workflow of Force Field Development using FFParam 
 
- Follow the FFparam-GUI.pptx for various tasks mentioned below:
+ Follow the FFparam-Workflow.pdf for various tasks mentioned below:
 
 1. **Get Drude Parameters**  
-   All the required input files are in r32 folder. 
-   For the convience of the user output files are also given.   
-
-   Follow Slide-1 upper panel for generating r32_d.str
-   
-   Follow Slide-1 lower panel for generating MM Prerequisites 
+   Follow Page-1 upper panel for generating initial files. 
    
 2. **Run MM calculations**  
-   Follow Slide-2 upper panel for running MM
+   Follow Page 3-4 for running MM calculations.
  
-   If there are some errors Follow Slide-2 lower panel for making some changes and run again.
-
-   Follow Slide (3-5) for running MM calculataions for r125
+   If there are some errors make some changes as shown and run again.
 
 3. **QM Calculations**  
-   Follow Slide-6 upper panel for creating QM input  
+   Follow Page-5 upper panel for creating QM input  
 
-   Follow Slide-6 lower panel for extracting QM result from Gaussian
+   Follow Page-5 lower panel for extracting QM result from Gaussian
 
 4. **Psi4 Calculations**
-   Follow Slide-7 upper panel for creating QM input                                              
-
-   Follow Slide-7 lower panel for extracting QM result from Psi4
-
-   Follow Slide-8 for creating QM input for water interations. 
+   Follow Page-6 upper panel for creating QM input from Psi4                                             
 
 5. **AutoFit Setup**
-   Follow Slide-9 for fitting of the parameters as needed.
+   Follow Page-7 for fitting of the parameters as needed.
 
-6. **Simulation Box Setup**
-   Follow Slide-10 for simulation box setup and running it.
